@@ -1,0 +1,14 @@
+{
+  "brand": {"name": "Hamper & Co", "aliases": ["HamperCo"], "domain": "hamperco.example"},
+  "competitors": [
+    {"name": "GiftNest", "aliases": ["Gift Nest"], "domain": "giftnest.example"},
+    {"name": "BoxJoy", "aliases": [], "domain": "boxjoy.example"}
+  ],
+  "questions": [
+    "best gift hamper brands in Mumbai",
+    "where can I order a festive hamper for corporate gifting",
+    "which brands make premium chocolate gift boxes"
+  ],
+  "runs_per_question": 5,
+  "model": "claude-sonnet-5-5"
+}
