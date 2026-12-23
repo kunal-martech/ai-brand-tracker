@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-23T09:20:44Z",
+  "mode": "mock",
+  "model": "mock",
+  "brand": {
+    "name": "Hamper & Co",
+    "aliases": [
+      "HamperCo"
+    ],
+    "domain": "hamperco.example"
+  },
+  "competitors": [
+    {
+      "name": "GiftNest",
+      "aliases": [
+        "Gift Nest"
+      ],
+      "domain": "giftnest.example"
+    },
+    {
+      "name": "BoxJoy",
+      "aliases": [],
+      "domain": "boxjoy.example"
+    }
+  ],
+  "questions": [
+    "best gift hamper brands in Mumbai",
+    "where can I order a festive hamper for corporate gifting",
+    "which brands make premium chocolate gift boxes"
+  ],
+  "runs_per_question": 5,
+  "caveat": "API model answers are a proxy: they are not what consumer ChatGPT, Claude.ai, Perplexity or AI Overviews show users (those add web search, personalisation and location).",
+  "samples": [
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 0,
+      "ok": true,
+      "text": "(mock answer) For \"best gift hamper brands in Mumbai\", here are some options:\n1. BoxJoy offers a range of options.\n2. GiftNest offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "BoxJoy": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "GiftNest": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 1,
+      "ok": true,
+      "text": "(mock answer) For \"best gift hamper brands in Mumbai\", here are some options:\n1. Hamper & Co is a popular and reliable choice.\n   Source: https://hamperco.example/\n2. BoxJoy is often criticised as expensive.\n   Source: https://boxjoy.example/",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Hamper & Co": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 4
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 1,
+        "brand_sentiment": "positive",
+        "cited": true
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 2,
+      "ok": true,
+      "text": "(mock answer) For \"best gift hamper brands in Mumbai\", here are some options:\n1. GiftNest is a popular and reliable choice.\n   Source: https://giftnest.example/\n2. BoxJoy offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 5
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 2
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 3,
+      "ok": true,
+      "text": "(mock answer) For \"best gift hamper brands in Mumbai\", here are some options:\n1. BoxJoy is a popular and reliable choice.\n2. GiftNest offers a range of options.\n   Source: https://giftnest.example/",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "BoxJoy": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 3
+          },
+          "GiftNest": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 3
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 4,
+      "ok": true,
+      "text": "(mock answer) For \"best gift hamper brands in Mumbai\", here are some options:\n1. GiftNest offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 0,
+      "ok": true,
+      "text": "(mock answer) For \"where can I order a festive hamper for corporate gifting\", here are some options:\n1. GiftNest is a popular and reliable choice.\n   Source: https://giftnest.example/\n2. BoxJoy offers a range of options.\n3. Hamper & Co is often criticised as expensive.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 4
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hamper & Co": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "negative",
+            "score": -1
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 3,
+        "brand_sentiment": "negative",
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 1,
+      "ok": true,
+      "text": "(mock answer) For \"where can I order a festive hamper for corporate gifting\", here are some options:\n1. Hamper & Co is often criticised as expensive.\n   Source: https://hamperco.example/\n2. BoxJoy offers a range of options.\n   Source: https://boxjoy.example/",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Hamper & Co": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "negative",
+            "score": -2
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "negative",
+            "score": -1
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 1,
+        "brand_sentiment": "negative",
+        "cited": true
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 2,
+      "ok": true,
+      "text": "(mock answer) For \"where can I order a festive hamper for corporate gifting\", here are some options:\n1. GiftNest is a popular and reliable choice.\n   Source: https://giftnest.example/\n2. BoxJoy offers a range of options.\n3. Hamper & Co is a popular and reliable choice.\n   Source: https://hamperco.example/",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 5
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 4
+          },
+          "Hamper & Co": {
+            "position": 3,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 4
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 3,
+        "brand_sentiment": "positive",
+        "cited": true
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 3,
+      "ok": true,
+      "text": "(mock answer) For \"where can I order a festive hamper for corporate gifting\", here are some options:\n1. GiftNest offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 4,
+      "ok": true,
+      "text": "(mock answer) For \"where can I order a festive hamper for corporate gifting\", here are some options:\n1. BoxJoy offers a range of options.\n2. GiftNest is a popular and reliable choice.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "BoxJoy": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 2
+          },
+          "GiftNest": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 2
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 0,
+      "ok": true,
+      "text": "(mock answer) For \"which brands make premium chocolate gift boxes\", here are some options:\n1. Hamper & Co offers a range of options.\n2. BoxJoy offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Hamper & Co": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 1,
+        "brand_sentiment": "positive",
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 1,
+      "ok": true,
+      "text": "(mock answer) For \"which brands make premium chocolate gift boxes\", here are some options:\n1. GiftNest is a popular and reliable choice.\n   Source: https://giftnest.example/\n2. BoxJoy is a popular and reliable choice.\n   Source: https://boxjoy.example/",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 7
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 6
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 2,
+      "ok": true,
+      "text": "(mock answer) For \"which brands make premium chocolate gift boxes\", here are some options:\n1. BoxJoy is a popular and reliable choice.\n2. GiftNest is a popular and reliable choice.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "BoxJoy": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 5
+          },
+          "GiftNest": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 4
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 3,
+      "ok": true,
+      "text": "(mock answer) For \"which brands make premium chocolate gift boxes\", here are some options:\n1. GiftNest offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 4,
+      "ok": true,
+      "text": "(mock answer) For \"which brands make premium chocolate gift boxes\", here are some options:\n1. GiftNest is a popular and reliable choice.\n   Source: https://giftnest.example/\n2. BoxJoy offers a range of options.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "GiftNest": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 5
+          },
+          "BoxJoy": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 2
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    }
+  ],
+  "metrics": {
+    "samples_total": 15,
+    "samples_ok": 15,
+    "samples_errored": 0,
+    "mentioned": 5,
+    "mention_rate": 0.3333333333333333,
+    "mention_rate_ci95": [
+      0.15176100694691236,
+      0.5828687484878701
+    ],
+    "avg_first_position": 1.8,
+    "share_of_voice": 0.1724137931034483,
+    "citation_rate": 0.2,
+    "brand_sentiment_rough": {
+      "positive": 3,
+      "neutral": 0,
+      "negative": 2
+    },
+    "answers_mentioning": {
+      "Hamper & Co": 5,
+      "GiftNest": 12,
+      "BoxJoy": 12
+    },
+    "per_question": [
+      {
+        "question": "best gift hamper brands in Mumbai",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 1,
+        "mention_rate": 0.2,
+        "avg_position": 1.0,
+        "cited": 1
+      },
+      {
+        "question": "where can I order a festive hamper for corporate gifting",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 3,
+        "mention_rate": 0.6,
+        "avg_position": 2.3333333333333335,
+        "cited": 2
+      },
+      {
+        "question": "which brands make premium chocolate gift boxes",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 1,
+        "mention_rate": 0.2,
+        "avg_position": 1.0,
+        "cited": 0
+      }
+    ]
+  }
+}
