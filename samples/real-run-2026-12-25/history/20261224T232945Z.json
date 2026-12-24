@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-24T23:29:45Z",
+  "mode": "real",
+  "model": "claude-sonnet-5-5",
+  "brand": {
+    "name": "Hamper & Co",
+    "aliases": [
+      "HamperCo"
+    ],
+    "domain": "hamperco.example",
+    "case_sensitive": false
+  },
+  "competitors": [
+    {
+      "name": "GiftNest",
+      "aliases": [
+        "Gift Nest"
+      ],
+      "domain": "giftnest.example",
+      "case_sensitive": false
+    },
+    {
+      "name": "BoxJoy",
+      "aliases": [],
+      "domain": "boxjoy.example",
+      "case_sensitive": false
+    }
+  ],
+  "questions": [
+    "best gift hamper brands in Mumbai",
+    "where can I order a festive hamper for corporate gifting",
+    "which brands make premium chocolate gift boxes"
+  ],
+  "runs_per_question": 5,
+  "caveat": "API model answers are a proxy: they are not what consumer ChatGPT, Claude.ai, Perplexity or AI Overviews show users (those add web search, personalisation and location).",
+  "planned_calls": 15,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "samples": [
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 0,
+      "ok": true,
+      "text": "**Mumbai gift hamper options:**\n\n| Brand | Best for |\n|---|---|\n| Ferns N Petals | Budget to mid-range, fast delivery |\n| IGP | Personalised and corporate hampers |\n| The Gourmet Box | Gourmet food |\n| Bombay Sweet Shop | Premium modern mithai |\n| Le15 Patisserie | Desserts and baked goods |\n| Smoor | Luxury chocolates |\n| Nature's Basket | Gourmet grocery hampers |\n\n**Picks:** Bombay Sweet Shop for premium gifting, IGP for bulk corporate orders.\n\nThis list is from general knowledge, not live ratings. Check current reviews, prices and delivery slots, especially during the holiday rush.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 1,
+      "ok": true,
+      "text": "| Brand | Best for |\n|---|---|\n| **Bombay Sweet Shop** | Modern Indian mithai hampers |\n| **Theobroma** | Bakery and dessert hampers |\n| **Le15 Patisserie** | Premium macarons and desserts |\n| **La Folie** | Artisanal chocolates |\n| **Nature's Basket** | Gourmet food hampers |\n| **IGP** | Personalised and corporate gifting |\n| **Ferns N Petals** | Flower and gift combos, quick delivery |\n\nCheck current reviews, prices and delivery slots before ordering. Share your budget, occasion and quantity for a shortlist.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 2,
+      "ok": true,
+      "text": "| Brand | Best for |\n|---|---|\n| **Bombay Sweet Shop** | Modern mithai hampers |\n| **Theobroma** | Bakery and dessert hampers |\n| **La Folie** | Premium chocolates |\n| **Nature's Basket** | Gourmet food baskets |\n| **IGP** | Personalised and corporate gifts, wide range |\n| **Ferns N Petals** | Flower and cake combos, quick delivery |\n| **Good Earth** | Luxury home décor gifting |\n\n**Top picks:** Bombay Sweet Shop for festive gifting, IGP for bulk or corporate orders.\n\nCheck current prices and delivery slots before ordering. Share your budget, occasion and quantity for a narrower shortlist.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 3,
+      "ok": true,
+      "text": "| Brand | Best for |\n|---|---|\n| **Bombay Sweet Shop** | Modern mithai hampers |\n| **Theobroma** | Bakery and dessert hampers |\n| **Le15 Patisserie** | Premium desserts |\n| **Nature's Basket** | Gourmet food hampers |\n| **IGP** | Personalised and corporate gifts |\n| **Ferns N Petals** | Flowers and combos, quick delivery |\n\nThis is a shortlist from general knowledge, not a verified ranking; check current reviews and delivery areas. Share your budget, occasion and quantity to narrow it down.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best gift hamper brands in Mumbai",
+      "index": 4,
+      "ok": true,
+      "text": "| Brand | Best for |\n|---|---|\n| Bombay Sweet Shop | Modern Indian sweets |\n| Entisi | Chocolate hampers |\n| Le15 Patisserie | Baked treats |\n| IGP | Corporate and bulk gifting |\n| Ferns N Petals | Quick, budget delivery |\n| Good Earth | Premium home décor gifts |\n| Nicobar | Contemporary lifestyle gifts |\n\nCheck current availability and prices before ordering. Share your budget, occasion and quantity for a shortlist.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 0,
+      "ok": true,
+      "text": "**India:**\n- **Ferns N Petals** (fnp.com): corporate hampers, bulk orders\n- **IGP** (igp.com): customised, branded gifting\n- **Amazon Business** (amazon.in/business): bulk buying, GST invoices\n\n**UK/US:** Fortnum & Mason (UK), Harry & David (US).\n\nIt's 25 December, so for New Year delivery, confirm stock and dispatch dates before paying.\n\nShare your city, budget per hamper and quantity, and I'll narrow the options.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 1,
+      "ok": true,
+      "text": "**Options (India):**\n- **Corporate gifting:** IGP for Business, Ferns N Petals Corporate\n- **Gourmet hampers:** Nature's Basket, Smoor, Fabelle\n- **Dry fruit hampers:** Nutraj, Happilo\n- **Bulk/custom:** Amazon Business, IndiaMART\n\n**Timing:** For New Year delivery, order immediately and confirm the dispatch date.\n\nShare your city, budget per hamper, quantity and country (if not India) for a narrower shortlist.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 2,
+      "ok": true,
+      "text": "**Options (India):** [Ferns N Petals](https://www.fnp.com), [IGP](https://www.igp.com), Amazon Business.\n\n**US/UK:** Harry & David (US), Hampers.com (UK).\n\nIt's 25 December, so confirm delivery dates for New Year. Share your city, quantity, budget per hamper and deadline, and I'll narrow these down.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 3,
+      "ok": true,
+      "text": "Corporate festive hampers (India or global options):\n\n- **India:** Ferns N Petals (corporate), IGP for Business, Amazon Business, Giftana, The Good Road\n- **US/UK/global:** Harry & David, Hampers.com, Fortnum & Mason, Snackmagic\n\nToday is 25 December, so confirm delivery dates; New Year gifting is your realistic target. For instant delivery, send e-gift cards.\n\nShare your city, budget per hamper, and quantity, and I'll narrow it down.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "where can I order a festive hamper for corporate gifting",
+      "index": 4,
+      "ok": true,
+      "text": "Order corporate festive hampers from these (India assumed; tell me if elsewhere):\n\n- **Ferns N Petals (fnp.com):** corporate gifting section, bulk orders\n- **IGP (igp.com):** customisable corporate hampers\n- **Amazon Business (amazon.in/business):** bulk buying, GST invoices\n- **Vantage Circle or Xoxoday:** employee gifting and vouchers\n\nToday is 25 December, so confirm delivery dates before ordering; New Year hampers may be the realistic target.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 0,
+      "ok": true,
+      "text": "**Premium chocolate gift box brands:**\n\n- **Belgian:** Godiva, Neuhaus, Leonidas, Pierre Marcolini\n- **Swiss:** Läderach, Lindt, Teuscher, Sprüngli\n- **French:** La Maison du Chocolat, Valrhona, Patrick Roger\n- **British:** Charbonnel et Walker, Hotel Chocolat\n- **American:** Vosges, Compartés, See's (mid-range)\n- **Indian:** Smoor, Paul And Mike, Fabelle",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 1,
+      "ok": true,
+      "text": "**Premium chocolate gift box brands:**\n\n- **Belgian:** Godiva, Neuhaus, Pierre Marcolini, Leonidas\n- **Swiss:** Läderach, Lindt, Teuscher, Sprüngli\n- **French:** La Maison du Chocolat, Jacques Genin, Patrick Roger\n- **British:** Charbonnel et Walker, Hotel Chocolat\n- **American:** Vosges, Recchiuti\n- **Indian:** Smoor, Paul And Mike",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 2,
+      "ok": true,
+      "text": "**Premium chocolate gift box brands:**\n\n- **Belgian:** Godiva, Neuhaus, Leonidas, Pierre Marcolini\n- **Swiss:** Läderach, Lindt, Teuscher, Sprüngli\n- **French:** La Maison du Chocolat, Valrhona, Patrick Roger\n- **British:** Hotel Chocolat, Charbonnel et Walker\n- **American:** See's Candies, Vosges, Recchiuti\n- **Indian:** Smoor, Fabelle (ITC), Paul and Mike\n\nShare your budget and country for a narrower pick.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 3,
+      "ok": true,
+      "text": "**Premium chocolate gift box brands:**\n\n- **Belgian:** Godiva, Neuhaus, Pierre Marcolini, Leonidas\n- **Swiss:** Läderach, Lindt, Sprüngli, Teuscher\n- **French:** La Maison du Chocolat, Valrhona, Patrick Roger\n- **British:** Charbonnel et Walker, Hotel Chocolat\n- **US:** Vosges, Recchiuti, Jacques Torres\n- **Indian:** Smoor, Paul And Mike, Fabelle",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which brands make premium chocolate gift boxes",
+      "index": 4,
+      "ok": true,
+      "text": "Premium chocolate gift box brands:\n\n- **Belgian:** Godiva, Neuhaus, Leonidas, Pierre Marcolini\n- **Swiss:** Läderach, Lindt, Teuscher, Sprüngli\n- **French:** La Maison du Chocolat, Valrhona, Pierre Hermé\n- **British:** Charbonnel et Walker, Hotel Chocolat\n- **American:** Vosges, Compartés, Jacques Torres, See's\n- **Indian:** Smoor, Fabelle (ITC), Paul and Mike\n\nAvailability varies by country. Share your location and budget for a shortlist.",
+      "error": null,
+      "analysis": {
+        "mentions": {},
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    }
+  ],
+  "metrics": {
+    "samples_total": 15,
+    "samples_ok": 15,
+    "samples_errored": 0,
+    "samples_truncated": 0,
+    "samples_refused": 0,
+    "mentioned": 0,
+    "mention_rate": 0.0,
+    "mention_rate_ci95": [
+      0.0,
+      0.20388926630434784
+    ],
+    "avg_first_position": null,
+    "share_of_voice": null,
+    "citation_rate": 0.0,
+    "brand_sentiment_rough": {
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0
+    },
+    "answers_mentioning": {
+      "Hamper & Co": 0,
+      "GiftNest": 0,
+      "BoxJoy": 0
+    },
+    "per_question": [
+      {
+        "question": "best gift hamper brands in Mumbai",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 0,
+        "mention_rate": 0.0,
+        "avg_position": null,
+        "cited": 0
+      },
+      {
+        "question": "where can I order a festive hamper for corporate gifting",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 0,
+        "mention_rate": 0.0,
+        "avg_position": null,
+        "cited": 0
+      },
+      {
+        "question": "which brands make premium chocolate gift boxes",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 0,
+        "mention_rate": 0.0,
+        "avg_position": null,
+        "cited": 0
+      }
+    ]
+  },
+  "low_quality": false,
+  "quality_issues": []
+}

@@ -16,8 +16,7 @@ show people. Those products add web search, personalisation and location. This t
 model's own knowledge and tendencies, which is a **proxy**. Use it to watch direction over time, not as
 your "ranking in ChatGPT".
 
-**Real mode has not been run by the author.** There was no API key in the build environment. Real mode
-is tested only against a fake client (see Tests). The numbers in `samples/` come from `--mock`, a fake
+Real mode was run once on 25 Dec 2026 through the Claude Code CLI (see the last section). Otherwise it is tested only against a fake client (see Tests). The numbers in `samples/` come from `--mock`, a fake
 model, and say nothing about any real assistant.
 
 ## Quick start (no API key needed)
@@ -149,3 +148,9 @@ python3 -m unittest discover -s tests -t .
 ## License
 
 MIT, see [LICENSE](LICENSE). Product background: [docs/product-notes.md](docs/product-notes.md).
+
+## Real-model run (25 Dec 2026)
+
+Config `examples/config.example.json` (3 questions x 5 runs = 15 calls, `claude-sonnet-5-5`): 15 of 15 answers used, 0 errored, 0 truncated, 0 refused. Mention rate for the fictional brand "Hamper & Co": 0.0% (0 of 15, 95% interval 0.0% to 20.4%); GiftNest and BoxJoy also 0 mentions. The model named real brands instead. Files: `samples/real-run-2026-12-25/`.
+
+How it was run: through the Claude Code CLI (`claude -p`, Sonnet, Claude Code's system prompt replaced, tools disabled), using a local stand-in for the `anthropic` package, not the Anthropic API directly. Effort, structured output and server-side settings were not applied. The CLI's organization settings injected a memory-file instruction in a first attempt, so the stand-in appends a note telling the model to ignore it; that attempt was discarded and the run repeated. This is one small run: it shows real behaviour, not a benchmark.
