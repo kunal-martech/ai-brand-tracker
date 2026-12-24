@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-24T23:50:59Z",
+  "mode": "real",
+  "model": "claude-sonnet-5-5",
+  "brand": {
+    "name": "Nike",
+    "aliases": [],
+    "domain": "nike.com",
+    "case_sensitive": false
+  },
+  "competitors": [
+    {
+      "name": "Adidas",
+      "aliases": [],
+      "domain": "adidas.com",
+      "case_sensitive": false
+    },
+    {
+      "name": "Asics",
+      "aliases": [],
+      "domain": "asics.com",
+      "case_sensitive": false
+    },
+    {
+      "name": "Brooks",
+      "aliases": [
+        "Brooks Running"
+      ],
+      "domain": "brooksrunning.com",
+      "case_sensitive": true
+    },
+    {
+      "name": "Hoka",
+      "aliases": [
+        "Hoka One One"
+      ],
+      "domain": "hoka.com",
+      "case_sensitive": false
+    },
+    {
+      "name": "New Balance",
+      "aliases": [],
+      "domain": "newbalance.com",
+      "case_sensitive": false
+    }
+  ],
+  "questions": [
+    "what are the best running shoes for beginners",
+    "which running shoe brand is best for marathon training",
+    "best cushioned running shoes for long distance",
+    "which running shoes are best for wide feet",
+    "what running shoes should I buy for a half marathon"
+  ],
+  "runs_per_question": 5,
+  "caveat": "API model answers are a proxy: they are not what consumer ChatGPT, Claude.ai, Perplexity or AI Overviews show users (those add web search, personalisation and location).",
+  "planned_calls": 25,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "samples": [
+    {
+      "question": "what are the best running shoes for beginners",
+      "index": 0,
+      "ok": true,
+      "text": "| Shoe | Best for |\n|---|---|\n| Brooks Ghost | All-round neutral choice |\n| ASICS Gel-Cumulus | Soft, balanced cushioning |\n| Saucony Ride | Light, versatile |\n| Hoka Clifton | Plush, lightweight |\n| New Balance 880 | Durable, wide sizes |\n| Brooks Adrenaline GTS | Stability/overpronation |\n\nGet fitted at a running store, leave about a thumb's width of toe room, and choose by comfort. Buying last year's version saves money.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Asics": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "what are the best running shoes for beginners",
+      "index": 1,
+      "ok": true,
+      "text": "**Best beginner running shoes (daily trainers):**\n\n- **Brooks Ghost:** soft, neutral, reliable\n- **ASICS Gel-Cumulus:** cushioned, good value\n- **Nike Pegasus:** versatile, slightly firmer\n- **Saucony Ride:** light, balanced\n- **New Balance 880:** durable, wide sizes available\n- **Brooks Adrenaline GTS / ASICS Gel-Kayano:** for added stability\n\nChoose by fit and comfort: try them on, leave a thumb's width at the toe. Previous-year models are often cheaper.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 3
+          },
+          "Asics": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 2
+          },
+          "Nike": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 2
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 3,
+        "brand_sentiment": "positive",
+        "cited": false
+      }
+    },
+    {
+      "question": "what are the best running shoes for beginners",
+      "index": 2,
+      "ok": true,
+      "text": "**Good beginner daily trainers (neutral):**\n- Brooks Ghost\n- ASICS Gel-Cumulus\n- Saucony Ride\n- New Balance 880\n- Hoka Clifton (softer, lighter)\n- Nike Pegasus (firmer)\n\n**Need stability:** Brooks Adrenaline GTS or ASICS GT-2000.\n\n**Tips:** Comfort and fit matter most. Leave about a thumb's width at the toe, try them on at a running store, and skip carbon-plated racers. Previous-year models are often cheaper.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Asics": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "New Balance": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 5,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 5,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "what are the best running shoes for beginners",
+      "index": 3,
+      "ok": true,
+      "text": "**Best beginner running shoes** (neutral, cushioned daily trainers):\n\n- **Brooks Ghost:** balanced, reliable\n- **ASICS Gel-Cumulus:** soft, comfortable\n- **Saucony Ride:** light, versatile\n- **New Balance 880:** durable, wide sizes available\n\n**For overpronation:** Brooks Adrenaline GTS or ASICS GT-2000.\n\nBuy the latest or previous version, try them on, and choose by comfort. Leave about a thumb's width of toe room.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 2
+          },
+          "Asics": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "New Balance": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "what are the best running shoes for beginners",
+      "index": 4,
+      "ok": true,
+      "text": "| Shoe | Best for |\n|---|---|\n| Brooks Ghost | All-round daily training |\n| ASICS Gel-Cumulus | Balanced cushioning |\n| Nike Pegasus | Versatile, slightly firmer |\n| Saucony Ride | Light, smooth feel |\n| New Balance 880 | Durability, width options |\n| Brooks Adrenaline GTS | Mild stability (overpronation) |\n| Hoka Clifton | Soft, lightweight cushioning |\n\n**Buying tips:**\n- Choose the latest version, or last year's for a discount.\n- Leave a thumb's width at the toe.\n- Comfort matters most; try several and jog in them.\n- Replace every 500–800 km.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Asics": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Nike": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 5,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 3,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoe brand is best for marathon training",
+      "index": 0,
+      "ok": true,
+      "text": "No single brand is best; fit and comfort over long miles matter most. Strong options:\n\n| Brand | Daily training | Long/race-pace |\n|---|---|---|\n| ASICS | Novablast | Superblast |\n| Saucony | Ride | Endorphin Speed |\n| Brooks | Ghost | Hyperion Max |\n| New Balance | 880 | SC Trainer |\n| Nike | Pegasus | Zoom Fly |\n\n**Pick:** ASICS or Saucony for versatility; Brooks for comfort and stability. Get fitted, and replace shoes every 500–800 km.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 4,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoe brand is best for marathon training",
+      "index": 1,
+      "ok": true,
+      "text": "No single brand is best; fit and gait matter most. Strong marathon options:\n\n| Brand | Daily training | Long/tempo runs |\n|---|---|---|\n| ASICS | Novablast, Gel-Nimbus | Superblast |\n| Saucony | Ride | Endorphin Speed |\n| Brooks | Ghost | Hyperion Max |\n| New Balance | 880, 1080 | Rebel |\n| Hoka | Clifton, Bondi | Mach |\n\n**Default pick:** ASICS or Saucony. Get fitted, rotate two pairs, and replace them every 500–800 km.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoe brand is best for marathon training",
+      "index": 2,
+      "ok": true,
+      "text": "**No single brand is best.** Fit and comfort matter most. Good options by use:\n\n| Use | Models |\n|---|---|\n| Daily training | ASICS Novablast, Brooks Ghost, Hoka Clifton |\n| Long runs | ASICS Gel-Nimbus, New Balance 1080 |\n| Tempo/speed | Saucony Endorphin Speed, Adidas Boston |\n| Race day | Nike Alphafly, Adidas Adios Pro, ASICS Metaspeed |\n\nGet fitted in-store, and test race shoes in training before the marathon. Newer versions may be available.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 3,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Adidas": {
+            "position": 5,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 6,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 6,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoe brand is best for marathon training",
+      "index": 3,
+      "ok": true,
+      "text": "No single brand is best; fit and comfort matter most. Strong marathon options by brand (newer versions may exist):\n\n| Brand | Daily training | Race day |\n|---|---|---|\n| Asics | Novablast, Gel-Nimbus | Metaspeed |\n| Saucony | Endorphin Speed | Endorphin Pro |\n| Nike | Pegasus | Alphafly, Vaporfly |\n| New Balance | 1080 | SC Elite |\n| Hoka | Clifton | Rocket X |\n\nGet fitted at a running store, and replace shoes every 500–800 km.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 2,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoe brand is best for marathon training",
+      "index": 4,
+      "ok": true,
+      "text": "No single brand is best; fit, gait and comfort matter most. Strong options:\n\n| Use | Models |\n|---|---|\n| Race day (carbon) | Nike Alphafly, Adidas Adizero Adios Pro, Asics Metaspeed, Saucony Endorphin Pro |\n| Daily training | Asics Novablast, Saucony Endorphin Speed, New Balance 1080, Brooks Ghost |\n| Stability | Asics Kayano, Brooks Adrenaline GTS, Saucony Guide |\n\nUse the latest versions, get fitted at a running store, and rotate two pairs. Replace them every 500–800 km.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Nike": {
+            "position": 1,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Adidas": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Asics": {
+            "position": 3,
+            "count": 3,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Brooks": {
+            "position": 5,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 1,
+        "brand_sentiment": "positive",
+        "cited": false
+      }
+    },
+    {
+      "question": "best cushioned running shoes for long distance",
+      "index": 0,
+      "ok": true,
+      "text": "| Shoe | Best for |\n|---|---|\n| ASICS Gel-Nimbus 27 | Soft all-round comfort |\n| Hoka Bondi 9 | Maximum cushion, easy miles |\n| Brooks Glycerin 22 | Plush, stable ride |\n| New Balance 1080v14 | Roomy fit, versatility |\n| Saucony Triumph 22 | Bouncy, durable long runs |\n| Nike Vomero 18 | High-stack soft ride |\n\n**Top pick:** Gel-Nimbus 27. Newer versions may be available; older ones are often discounted.\n\nFor overpronation, consider the ASICS Gel-Kayano or Brooks Glycerin GTS. Try them on late in the day, leaving a thumb's width of toe room.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hoka": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Brooks": {
+            "position": 3,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 5,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 5,
+        "brand_sentiment": "positive",
+        "cited": false
+      }
+    },
+    {
+      "question": "best cushioned running shoes for long distance",
+      "index": 1,
+      "ok": true,
+      "text": "**Best max-cushion long-distance running shoes:**\n\n| Shoe | Best for |\n|---|---|\n| ASICS Gel-Nimbus 27/28 | Soft, plush comfort |\n| Hoka Bondi 9 | Maximum cushion, easy miles |\n| Brooks Glycerin 22/23 | Balanced softness, durability |\n| New Balance 1080 v14/v15 | Versatile daily long runs |\n| Saucony Triumph 23 | Bouncy, responsive cushion |\n| ASICS Gel-Kayano 32 | Overpronation support |\n\n**Top pick:** Gel-Nimbus for neutral runners; Kayano if you need stability.\n\nTry them on late in the day, leaving a thumb's width of toe room. Check for newer versions; older models are often discounted.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 3
+          },
+          "Hoka": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Brooks": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best cushioned running shoes for long distance",
+      "index": 2,
+      "ok": true,
+      "text": "**Top cushioned long-distance running shoes** (check for newer versions):\n\n| Shoe | Best for |\n|---|---|\n| ASICS Gel-Nimbus | Plush daily long runs |\n| Brooks Glycerin | Soft, balanced comfort |\n| Hoka Bondi | Maximum cushion, easy pace |\n| New Balance Fresh Foam X 1080 | Versatile, roomy fit |\n| Saucony Triumph | Cushion with bounce |\n| Nike Vomero Plus | Soft, energetic ride |\n\n**Need stability?** ASICS Gel-Kayano or Brooks Glycerin GTS.\n\nTry them on and leave a thumb's width of toe room.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 5,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 5,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "best cushioned running shoes for long distance",
+      "index": 3,
+      "ok": true,
+      "text": "| Shoe | Best for | Approx. price (USD) |\n|---|---|---|\n| ASICS Gel-Nimbus 27 | Plush neutral comfort | $165 |\n| Brooks Glycerin 22 | Soft, durable daily miles | $165 |\n| Hoka Bondi 9 | Maximum cushion, easy pace | $175 |\n| New Balance 1080 v14 | Versatile, roomy fit | $165 |\n| Saucony Triumph 22 | Bouncy, responsive feel | $160 |\n| ASICS Gel-Kayano 31 | Stability for overpronation | $165 |\n\n**Top pick:** Nimbus 27. Newer versions may be available, and prices vary. Try them on, leaving about a thumb's width of toe room.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 2
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "best cushioned running shoes for long distance",
+      "index": 4,
+      "ok": true,
+      "text": "**Best cushioned long-distance running shoes** (check for newer versions):\n\n| Shoe | Best for |\n|---|---|\n| ASICS Gel-Nimbus 27/28 | Plush, neutral daily miles |\n| Hoka Bondi 9 | Maximum cushioning |\n| New Balance 1080 v14/v15 | Soft, versatile comfort |\n| Brooks Glycerin 22/23 | Smooth, durable cushioning |\n| Saucony Triumph 23 | Bouncy long runs |\n| ASICS Gel-Kayano 32 | Overpronation support |\n\n**Tip:** Leave a thumb's width of toe room and try them on late in the day.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hoka": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "New Balance": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Brooks": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoes are best for wide feet",
+      "index": 0,
+      "ok": true,
+      "text": "**Top wide-fit running shoes** (order in 2E/4E widths):\n\n| Shoe | Best for |\n|---|---|\n| Brooks Ghost | Neutral daily training |\n| New Balance 880 | Versatile, roomy fit |\n| New Balance 1080 | Soft cushioning |\n| Brooks Adrenaline GTS | Stability/overpronation |\n| Hoka Bondi | Maximum cushion |\n| Altra Torin | Wide toe box, zero drop (transition gradually) |\n\nTry them on in the evening, leaving a thumb's width at the toe. Newer versions may differ in fit.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "New Balance": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoes are best for wide feet",
+      "index": 1,
+      "ok": true,
+      "text": "**Best running shoes for wide feet:**\n\n| Need | Shoe | Widths |\n|---|---|---|\n| Daily training | Brooks Ghost | Wide, extra wide |\n| Versatile cushioning | New Balance 880 / 1080 | Multiple widths |\n| Stability (overpronation) | Brooks Adrenaline GTS | Wide, extra wide |\n| Max cushioning | Hoka Bondi | Wide, extra wide |\n| Roomy toe box | Altra Torin, Topo Phantom | Foot-shaped fit |\n\nAvailability varies by model version. Try shoes on in the evening, leaving a thumb's width at the toe.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "New Balance": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoes are best for wide feet",
+      "index": 2,
+      "ok": true,
+      "text": "**Best running shoes for wide feet** (most offer wide or extra-wide sizes):\n\n| Use | Shoe |\n|---|---|\n| Daily training | New Balance Fresh Foam X 880 |\n| Max cushion | New Balance Fresh Foam X 1080, Hoka Bondi |\n| Stability | Brooks Adrenaline GTS, New Balance 860 |\n| Neutral | Brooks Ghost |\n| Roomy toe box | Altra Torin (zero drop), Topo Phantom |\n\n**Fit tips:** Choose 2E (men) or D (women) for wide, leave a thumb's width at the toe, and try them on in the evening. Check current model versions before buying.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "New Balance": {
+            "position": 1,
+            "count": 3,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Hoka": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Brooks": {
+            "position": 3,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoes are best for wide feet",
+      "index": 3,
+      "ok": true,
+      "text": "**Wide-fit running shoes** (order 2E men's / D women's; 4E for extra wide):\n\n| Shoe | Best for | Widths |\n|---|---|---|\n| New Balance 1080 | Cushioned daily runs | Up to 4E |\n| New Balance 860 | Stability (overpronation) | Up to 4E |\n| Brooks Ghost | Neutral all-rounder | Up to 4E (men) |\n| Brooks Adrenaline GTS | Stability | Up to 4E (men) |\n| ASICS Gel-Nimbus | Max cushion | Wide options |\n| Altra Torin | Roomy toe box, zero drop | Standard and wide |\n| Topo Phantom | Roomy forefoot, snug heel | Wide options |\n\n**Top pick:** New Balance 1080 (neutral) or 860 (stability).\n\nWidths vary by model year and region, so check before buying. Try on in the evening, leaving a thumb's width at the toe. Transition gradually to zero-drop shoes.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "New Balance": {
+            "position": 1,
+            "count": 3,
+            "sentiment": "positive",
+            "score": 2
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Asics": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "which running shoes are best for wide feet",
+      "index": 4,
+      "ok": true,
+      "text": "**Best running shoes for wide feet** (all offer wide sizes):\n\n| Need | Shoe |\n|---|---|\n| Daily training | New Balance Fresh Foam X 880 |\n| Max cushion | New Balance Fresh Foam X 1080, Hoka Bondi |\n| Stability (overpronation) | Brooks Adrenaline GTS, ASICS Gel-Kayano |\n| Neutral comfort | Brooks Ghost, ASICS Gel-Nimbus |\n| Roomy toe box | Altra Torin (zero drop, transition gradually) |\n\n**Fit tips:** Choose 2E (men) or D (women) for wide, try on in the evening, and leave a thumb's width at the toe. Check current model versions, as fit can change.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "New Balance": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Brooks": {
+            "position": 3,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Asics": {
+            "position": 4,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "what running shoes should I buy for a half marathon",
+      "index": 0,
+      "ok": true,
+      "text": "Pick a daily trainer with good cushioning, fitted in-store:\n\n- **Neutral:** Brooks Ghost, ASICS Novablast, Saucony Ride\n- **Stability (overpronation):** ASICS Gel-Kayano, Brooks Adrenaline GTS\n- **Faster race day (optional):** Saucony Endorphin Speed\n\nLeave a thumb's width at the toe, and run at least 50 km in them before race day.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Asics": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "what running shoes should I buy for a half marathon",
+      "index": 1,
+      "ok": true,
+      "text": "Pick a daily trainer that fits comfortably; fit matters more than model.\n\n| Need | Options |\n|---|---|\n| Neutral, all-round | Brooks Ghost, Saucony Ride, Nike Pegasus |\n| Max cushion | Hoka Clifton, Asics Gel-Nimbus |\n| Stability (overpronation) | Brooks Adrenaline GTS, Asics Gel-Kayano |\n| Faster race day | Saucony Endorphin Speed, Adidas Adizero Boston |\n\nBuy the latest version or a discounted previous one. Get fitted in a running store, leave a thumb's width at the toe, and run 50+ km in them before race day.\n\nFor a narrower pick, share your budget, goal time, foot width and any injuries.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Nike": {
+            "position": 2,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Asics": {
+            "position": 4,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Adidas": {
+            "position": 5,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": true,
+        "brand_position": 2,
+        "brand_sentiment": "neutral",
+        "cited": false
+      }
+    },
+    {
+      "question": "what running shoes should I buy for a half marathon",
+      "index": 2,
+      "ok": true,
+      "text": "Get a **daily cushioned trainer** fitted to your foot. Good options (check for newer versions):\n\n- **Neutral:** Brooks Ghost, ASICS Novablast, Saucony Ride\n- **Stability (if you overpronate):** ASICS GT-2000, Brooks Adrenaline GTS\n- **Faster race day (optional):** Saucony Endorphin Speed\n\nTry them on at a running store, leave a thumb's width at the toe, and break them in over 30+ miles before race day.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          },
+          "Asics": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "positive",
+            "score": 1
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "what running shoes should I buy for a half marathon",
+      "index": 3,
+      "ok": true,
+      "text": "Get a **daily trainer with cushioning** that fits well; comfort matters more than brand.\n\n| Need | Options |\n|---|---|\n| Neutral, all-round | Brooks Ghost, ASICS Gel-Cumulus |\n| Max cushion | Hoka Clifton, ASICS Gel-Nimbus |\n| Overpronation/stability | Brooks Adrenaline GTS, ASICS Gel-Kayano |\n| Faster race day | Saucony Endorphin Speed, Adidas Adizero Boston |\n\nBuy the latest or discounted previous version. Get fitted at a running store, leave a thumb's width at the toe, and run 50+ km in them before race day.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Brooks": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Asics": {
+            "position": 2,
+            "count": 3,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Hoka": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Adidas": {
+            "position": 4,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    },
+    {
+      "question": "what running shoes should I buy for a half marathon",
+      "index": 4,
+      "ok": true,
+      "text": "Get a **daily trainer** that fits comfortably; it suits most half-marathoners for both training and race day.\n\n| Need | Options |\n|---|---|\n| Neutral, all-round | ASICS Novablast, Brooks Ghost, Saucony Ride |\n| Stability (if you need support) | ASICS Gel-Kayano, Brooks Adrenaline GTS |\n| Faster race day (optional) | Saucony Endorphin Speed, Adidas Adizero Boston |\n\n- Get fitted at a running store, leaving a thumb's width at the toe.\n- Buy the latest or previous version (often cheaper).\n- Don't race in brand-new shoes; run 30–50 km in them first.\n\nFor a narrower pick, tell me your budget, foot width, injury history and target time.",
+      "error": null,
+      "analysis": {
+        "mentions": {
+          "Asics": {
+            "position": 1,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Brooks": {
+            "position": 2,
+            "count": 2,
+            "sentiment": "neutral",
+            "score": 0
+          },
+          "Adidas": {
+            "position": 3,
+            "count": 1,
+            "sentiment": "neutral",
+            "score": 0
+          }
+        },
+        "brand_mentioned": false,
+        "brand_position": null,
+        "brand_sentiment": null,
+        "cited": false
+      }
+    }
+  ],
+  "metrics": {
+    "samples_total": 25,
+    "samples_ok": 25,
+    "samples_errored": 0,
+    "samples_truncated": 0,
+    "samples_refused": 0,
+    "mentioned": 10,
+    "mention_rate": 0.4,
+    "mention_rate_ci95": [
+      0.23403057664190918,
+      0.5926087221487266
+    ],
+    "avg_first_position": 3.6,
+    "share_of_voice": 0.10204081632653061,
+    "citation_rate": 0.0,
+    "brand_sentiment_rough": {
+      "positive": 3,
+      "neutral": 7,
+      "negative": 0
+    },
+    "answers_mentioning": {
+      "Nike": 10,
+      "Adidas": 5,
+      "Asics": 22,
+      "Brooks": 24,
+      "Hoka": 17,
+      "New Balance": 20
+    },
+    "per_question": [
+      {
+        "question": "what are the best running shoes for beginners",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 3,
+        "mention_rate": 0.6,
+        "avg_position": 3.6666666666666665,
+        "cited": 0
+      },
+      {
+        "question": "which running shoe brand is best for marathon training",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 4,
+        "mention_rate": 0.8,
+        "avg_position": 3.25,
+        "cited": 0
+      },
+      {
+        "question": "best cushioned running shoes for long distance",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 2,
+        "mention_rate": 0.4,
+        "avg_position": 5.0,
+        "cited": 0
+      },
+      {
+        "question": "which running shoes are best for wide feet",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 0,
+        "mention_rate": 0.0,
+        "avg_position": null,
+        "cited": 0
+      },
+      {
+        "question": "what running shoes should I buy for a half marathon",
+        "samples": 5,
+        "ok": 5,
+        "mentioned": 1,
+        "mention_rate": 0.2,
+        "avg_position": 2.0,
+        "cited": 0
+      }
+    ]
+  },
+  "low_quality": false,
+  "quality_issues": []
+}

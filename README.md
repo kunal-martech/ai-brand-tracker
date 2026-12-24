@@ -154,3 +154,28 @@ MIT, see [LICENSE](LICENSE). Product background: [docs/product-notes.md](docs/pr
 Config `examples/config.example.json` (3 questions x 5 runs = 15 calls, `claude-sonnet-5-5`): 15 of 15 answers used, 0 errored, 0 truncated, 0 refused. Mention rate for the fictional brand "Hamper & Co": 0.0% (0 of 15, 95% interval 0.0% to 20.4%); GiftNest and BoxJoy also 0 mentions. The model named real brands instead. Files: `samples/real-run-2026-12-25/`.
 
 How it was run: through the Claude Code CLI (`claude -p`, Sonnet, Claude Code's system prompt replaced, tools disabled), using a local stand-in for the `anthropic` package, not the Anthropic API directly. Effort, structured output and server-side settings were not applied. The CLI's organization settings injected a memory-file instruction in a first attempt, so the stand-in appends a note telling the model to ignore it; that attempt was discarded and the run repeated. This is one small run: it shows real behaviour, not a benchmark.
+
+### Real brands: running shoes, Nike tracked (25 Dec 2026)
+
+The fictional-brand run only showed that the pipeline works. This one uses a well-known public category: tracked brand Nike, competitors Adidas, Asics, Brooks, Hoka, New Balance. Five buyer questions x 5 samples = 25 calls per run, same model and method as above, and the identical config run twice. Files: `samples/real-run-2026-12-25-category/` (`config.json`, `history/`, `report/`, `diff.txt`). In both runs 25 of 25 answers were used, 0 errored, 0 truncated, 0 refused.
+
+**This tool asks the model without web search.** The numbers measure the model's own knowledge of the category, not what a search-connected assistant shows. Brands the model names that are not on the tracked list (for example Saucony) are not counted, so share of voice is among the six tracked brands only.
+
+Mention rate (answers naming the brand, n = 25, 95% Wilson interval), run 1 then run 2:
+
+| Brand | Run 1 | Run 2 |
+| --- | --- | --- |
+| Nike | 32.0% (8/25, 17.2% to 51.6%) | 40.0% (10/25, 23.4% to 59.3%) |
+| Adidas | 8.0% (2/25, 2.2% to 25.0%) | 20.0% (5/25, 8.9% to 39.1%) |
+| Asics | 96.0% (24/25, 80.5% to 99.3%) | 88.0% (22/25, 70.0% to 95.8%) |
+| Brooks | 96.0% (24/25, 80.5% to 99.3%) | 96.0% (24/25, 80.5% to 99.3%) |
+| Hoka | 68.0% (17/25, 48.4% to 82.8%) | 68.0% (17/25, 48.4% to 82.8%) |
+| New Balance | 76.0% (19/25, 56.6% to 88.5%) | 80.0% (20/25, 60.9% to 91.1%) |
+
+Share of voice (brand's share of all tracked-brand mentions): Nike 8.5% then 10.2%; Adidas 2.1% then 5.1%; Asics 25.5% then 22.4%; Brooks 25.5% then 24.5%; Hoka 18.1% then 17.3%; New Balance 20.2% then 20.4%.
+
+First-position rate (answers where the brand is the first tracked brand named; computed from the saved samples, not a built-in report column): Nike 0 of 25 (0.0%) then 1 of 25 (4.0%); Adidas 0 then 0; Asics 10 then 10 (40.0%); Brooks 11 then 11 (44.0%); Hoka 0 then 0; New Balance 4 (16.0%) then 3 (12.0%). Nike's average first position when mentioned was 3.62 then 3.60.
+
+Nike by question (run 1 then run 2): beginners 60% then 60%; marathon training 100% then 80%; cushioned long distance 0% then 40%; wide feet 0% then 0%; half marathon 0% then 20%. Citation rate was 0.0% in both runs (the model gave no links).
+
+Run 1 vs run 2 verdict, from `diff`: Nike mention rate 32.0% to 40.0% (+8.0 points), "not distinguishable at this sample size" (intervals overlap; z-test p = 0.556, informational). Share of voice 8.5% to 10.2%, citation rate unchanged. The same config produced a different Nike mention count on a repeat, so differences of this size between two runs are noise. What held across both runs: Brooks and Asics were named in almost every answer, Nike in about a third to two fifths, Adidas rarely. Each run's 25 answers cover only 5 questions and are correlated, so the intervals are optimistic.

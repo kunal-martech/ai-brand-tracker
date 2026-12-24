@@ -1,0 +1,19 @@
+{
+  "brand": {"name": "Nike", "aliases": [], "domain": "nike.com"},
+  "competitors": [
+    {"name": "Adidas", "aliases": [], "domain": "adidas.com"},
+    {"name": "Asics", "aliases": [], "domain": "asics.com"},
+    {"name": "Brooks", "aliases": ["Brooks Running"], "domain": "brooksrunning.com", "case_sensitive": true},
+    {"name": "Hoka", "aliases": ["Hoka One One"], "domain": "hoka.com"},
+    {"name": "New Balance", "aliases": [], "domain": "newbalance.com"}
+  ],
+  "questions": [
+    "what are the best running shoes for beginners",
+    "which running shoe brand is best for marathon training",
+    "best cushioned running shoes for long distance",
+    "which running shoes are best for wide feet",
+    "what running shoes should I buy for a half marathon"
+  ],
+  "runs_per_question": 5,
+  "model": "claude-sonnet-5-5"
+}

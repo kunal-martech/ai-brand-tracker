@@ -1,0 +1,7 @@
+[REAL] comparing 2026-12-24T23:49:21Z -> 2026-12-24T23:50:59Z
+Mention rate 32.0% -> 40.0% (+8.0 points): not distinguishable at this sample size (z-test p = 0.556, informational).
+  mention_rate: 32.0% -> 40.0%
+  avg_first_position: 3.62 -> 3.60
+  share_of_voice: 8.5% -> 10.2%
+  citation_rate: 0.0% -> 0.0%
+Rule: a change is called real only when the two 95% Wilson intervals do not overlap. That rule is conservative and can miss real changes. Answers to the same question are correlated, so the intervals are optimistic. The p-value is a two-proportion z-test, extra information only, and it also assumes independent answers.
