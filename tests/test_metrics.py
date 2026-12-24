@@ -70,12 +70,13 @@ class DiffTests(unittest.TestCase):
 
     def test_within_noise(self):
         d = diff_runs(make_run(5, 10), make_run(7, 10))
-        self.assertEqual(d["verdict"], "within noise")
-        self.assertIn("within noise", verdict_text(d))
+        self.assertEqual(d["verdict"], "not distinguishable at this sample size")
+        self.assertIn("not distinguishable at this sample size", verdict_text(d))
+        self.assertNotIn("within noise", verdict_text(d))
 
     def test_identical(self):
         d = diff_runs(make_run(5, 10), make_run(5, 10))
-        self.assertEqual((d["verdict"], d["direction"]), ("within noise", "flat"))
+        self.assertEqual((d["verdict"], d["direction"]), ("not distinguishable at this sample size", "flat"))
 
     def test_insufficient(self):
         empty = make_run(0, 0)

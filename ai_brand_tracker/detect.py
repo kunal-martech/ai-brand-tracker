@@ -1,5 +1,6 @@
 """Mention, position, sentiment and citation detection."""
 import re
+import unicodedata
 
 POSITIVE = frozenset("""best top leading great excellent popular reliable trusted recommended
 recommend favorite favourite affordable quality outstanding premium loved beautiful stylish
@@ -12,12 +13,40 @@ WINDOW = 80
 _WORD = re.compile(r"[a-z][a-z'\-]*")
 
 
-def name_pattern(terms):
-    """Case-insensitive, word-boundary pattern for a set of names/aliases."""
-    parts = [re.escape(t) for t in sorted(set(terms), key=len, reverse=True) if t]
-    if not parts:
+_QUOTES = dict((ord(c), "'") for c in "\u2018\u2019\u201a\u201b\u2032\u02bc")
+_QUOTES.update((ord(c), '"') for c in "\u201c\u201d\u201e\u201f\u2033")
+
+# Scripts normally written without spaces between words: no word-boundary check at their edges.
+_NOSPACE = ((0x0E00, 0x0EFF), (0x1000, 0x109F), (0x1780, 0x17FF), (0x3040, 0x30FF), (0x31F0, 0x31FF),
+            (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF), (0xFF66, 0xFF9F),
+            (0x20000, 0x2FA1F))
+
+
+def normalize(text):
+    """NFKC, straight quotes, single spaces. Applied to answers, names and aliases alike."""
+    return " ".join(unicodedata.normalize("NFKC", str(text)).translate(_QUOTES).split())
+
+
+def _nospace(ch):
+    cp = ord(ch)
+    return any(lo <= cp <= hi for lo, hi in _NOSPACE)
+
+
+def _term_regex(term):
+    pre = "" if _nospace(term[0]) else r"(?<!\w)"
+    post = "" if _nospace(term[-1]) else r"(?!\w)"
+    return pre + re.escape(term) + post
+
+
+def name_pattern(terms, case_sensitive=False):
+    """Word-boundary pattern for a set of names/aliases (case-insensitive unless asked).
+
+    The boundary check is skipped on an edge written in a script without spaces (CJK, Thai, kana).
+    """
+    clean = sorted(set(normalize(t) for t in terms if t and normalize(t)), key=len, reverse=True)
+    if not clean:
         return None
-    return re.compile(r"(?<!\w)(?:%s)(?!\w)" % "|".join(parts), re.IGNORECASE)
+    return re.compile("|".join(_term_regex(t) for t in clean), 0 if case_sensitive else re.IGNORECASE)
 
 
 def _terms(entity):
@@ -45,7 +74,7 @@ def sentiment_label(score):
 
 
 def domain_pattern(domain):
-    d = (domain or "").strip().lower()
+    d = normalize(domain or "").strip().lower()
     d = re.sub(r"^[a-z][a-z0-9+.-]*://", "", d)
     d = d.split("/")[0]
     if d.startswith("www."):
@@ -61,16 +90,24 @@ def analyse_answer(text, brand, competitors):
     Returns a dict: mentions {name: {position, count, sentiment, score}} for tracked brands,
     plus brand_* convenience fields and `cited`.
     """
+    text = normalize(text)
     entities = [brand] + list(competitors)
+    spans = []  # (start, end, entity index)
+    for i, ent in enumerate(entities):
+        pat = name_pattern(_terms(ent), bool(ent.get("case_sensitive")))
+        if pat is not None:
+            spans.extend((m.start(), m.end(), i) for m in pat.finditer(text))
+    # A match inside a longer match of another entity ("Delta" in "Delta Air Lines") is dropped.
+    kept = [m for m in spans
+            if not any(o[2] != m[2] and o[0] <= m[0] and m[1] <= o[1] and o[1] - o[0] > m[1] - m[0]
+                       for o in spans)]
+    per = {}
+    for start, end, i in kept:
+        per.setdefault(i, []).append((start, end))
     found = []
-    for ent in entities:
-        pat = name_pattern(_terms(ent))
-        if pat is None:
-            continue
-        matches = list(pat.finditer(text))
-        if matches:
-            score = sum(sentiment_score(text, m.start(), m.end()) for m in matches)
-            found.append((matches[0].start(), ent["name"], len(matches), score))
+    for i, ms in per.items():
+        score = sum(sentiment_score(text, s0, e0) for s0, e0 in ms)
+        found.append((min(s0 for s0, _ in ms), entities[i]["name"], len(ms), score))
     found.sort()
     mentions = {}
     for rank, (_, name, count, score) in enumerate(found, 1):

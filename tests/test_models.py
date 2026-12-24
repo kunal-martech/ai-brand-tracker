@@ -35,7 +35,7 @@ class MockTests(unittest.TestCase):
         run = run_tracker(config(), MockModel(BRAND, COMPS))
         self.assertEqual(run["mode"], "mock")
         self.assertEqual(run["model"], "mock")
-        self.assertEqual(len(run["samples"]), 4)
+        self.assertEqual(len(run["samples"]), 12)
 
     def test_mock_run_is_reproducible(self):
         a = run_tracker(config(), MockModel(BRAND, COMPS))
@@ -83,12 +83,14 @@ class RealModelTests(unittest.TestCase):
         client = FakeClient([response("Hamper & Co", "max_tokens"), response("Hamper & Co is great.")])
         run = run_tracker(config(), RealModel("m", client=client))
         self.assertEqual(run["metrics"]["samples_errored"], 1)
-        self.assertEqual(run["metrics"]["samples_ok"], 3)
+        self.assertEqual(run["metrics"]["samples_ok"], 11)
         self.assertEqual(run["mode"], "real")
 
-    def test_auth_error_aborts_run(self):
-        with self.assertRaises(AuthError):
-            run_tracker(config(), RealModel("m", client=FakeClient([AuthLike("x")])))
+    def test_auth_error_stops_run_and_flags_incomplete(self):
+        run = run_tracker(config(), RealModel("m", client=FakeClient([AuthLike("x")])))
+        self.assertTrue(run["incomplete"])
+        self.assertIn("authentication", run["incomplete_reason"])
+        self.assertEqual(run["metrics"]["samples_total"], 0)
 
     def test_error_text_redacted_in_run(self):
         key = "sk-ant-api03-SECRETSECRETSECRET"
@@ -122,8 +124,7 @@ class CostTests(unittest.TestCase):
         self.assertTrue(known)
         self.assertGreater(ceiling, 6 * 2000 * 10 / 1e6 - 1e-9)
 
-    def test_unknown_model_uses_highest_price(self):
-        _, known_c, _ = estimate_cost("claude-sonnet-5-5", ["q"], 1)
+    def test_unknown_model_has_no_ceiling(self):
         _, unk_c, known = estimate_cost("mystery", ["q"], 1)
         self.assertFalse(known)
-        self.assertGreater(unk_c, known_c)
+        self.assertIsNone(unk_c)

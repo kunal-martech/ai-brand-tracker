@@ -52,6 +52,8 @@ def compute_metrics(samples, brand_name, competitor_names):
         "samples_total": len(samples),
         "samples_ok": n,
         "samples_errored": len(samples) - n,
+        "samples_truncated": sum(1 for s in samples if not s.get("ok") and s.get("error_kind") == "truncated"),
+        "samples_refused": sum(1 for s in samples if not s.get("ok") and s.get("error_kind") == "refused"),
         "mentioned": k,
         "mention_rate": _rate(k, n),
         "mention_rate_ci95": [lo, hi],
@@ -64,25 +66,84 @@ def compute_metrics(samples, brand_name, competitor_names):
     }
 
 
+MIN_OK_FRACTION = 0.8
+MIN_OK_SAMPLES = 10
+
+
+def quality_issues(run):
+    """Reasons a run is low quality (empty list = fine). Works on stored runs of any age."""
+    m = run["metrics"]
+    total, ok = m.get("samples_total", 0), m.get("samples_ok", 0)
+    issues = []
+    if run.get("incomplete"):
+        issues.append("run is incomplete (%s)" % (run.get("incomplete_reason") or "stopped early"))
+    if total and ok < MIN_OK_FRACTION * total:
+        issues.append("only %d of %d calls succeeded (need at least %d%%)"
+                      % (ok, total, int(MIN_OK_FRACTION * 100)))
+    if ok < MIN_OK_SAMPLES:
+        issues.append("only %d usable answers (need at least %d)" % (ok, MIN_OK_SAMPLES))
+    return issues
+
+
+def is_low_quality(run):
+    return bool(quality_issues(run))
+
+
+def p_value(k1, n1, k2, n2):
+    """Two-sided two-proportion z-test (pooled). Assumes independent answers; informational only."""
+    if n1 <= 0 or n2 <= 0:
+        return None
+    pooled = (k1 + k2) / float(n1 + n2)
+    if pooled in (0.0, 1.0):
+        return 1.0
+    se = math.sqrt(pooled * (1 - pooled) * (1.0 / n1 + 1.0 / n2))
+    z = (k2 / float(n2) - k1 / float(n1)) / se
+    return math.erfc(abs(z) / math.sqrt(2))
+
+
 def _fmt(x):
     return "n/a" if x is None else "%.1f%%" % (x * 100)
 
 
+VERDICT_NOISE = "not distinguishable at this sample size"
+RULE_TEXT = ("Rule: a change is called real only when the two 95% Wilson intervals do not overlap. "
+             "That rule is conservative and can miss real changes. Answers to the same question are "
+             "correlated, so the intervals are optimistic. The p-value is a two-proportion z-test, "
+             "extra information only, and it also assumes independent answers.")
+
+
+def _question_set(run):
+    return sorted(set(q.strip().casefold() for q in run.get("questions") or []))
+
+
 def diff_runs(prev, curr):
-    """Compare two stored runs. Verdict is 'real' only if Wilson intervals do not overlap."""
+    """Compare two stored runs.
+
+    Verdicts: "not comparable" (different brand, mode or question set), "insufficient data"
+    (a run is low quality), "real change" (Wilson intervals do not overlap) or
+    "not distinguishable at this sample size".
+    """
     pm, cm = prev["metrics"], curr["metrics"]
-    notes = []
-    for key in ("mode", "model"):
-        if prev.get(key) != curr.get(key):
-            notes.append("%s differs (%s vs %s): not a like-for-like comparison"
-                         % (key, prev.get(key), curr.get(key)))
-    if prev.get("brand", {}).get("name") != curr.get("brand", {}).get("name"):
-        notes.append("brand differs between runs")
-    if prev.get("questions") != curr.get("questions"):
-        notes.append("question list differs between runs")
-    result = {"previous": prev.get("timestamp"), "current": curr.get("timestamp"), "notes": notes}
-    if not pm["samples_ok"] or not cm["samples_ok"]:
+    blockers = []
+    if prev.get("mode") != curr.get("mode"):
+        blockers.append("mode differs (%s vs %s)" % (prev.get("mode"), curr.get("mode")))
+    pb, cb = (prev.get("brand") or {}).get("name"), (curr.get("brand") or {}).get("name")
+    if pb != cb:
+        blockers.append("brand differs (%s vs %s)" % (pb, cb))
+    if _question_set(prev) != _question_set(curr):
+        blockers.append("question set differs")
+    notes = ["not comparable: " + b for b in blockers]
+    if prev.get("model") != curr.get("model") and prev.get("mode") == curr.get("mode"):
+        notes.append("model differs (%s vs %s): not a like-for-like comparison"
+                     % (prev.get("model"), curr.get("model")))
+    result = {"previous": prev.get("timestamp"), "current": curr.get("timestamp"), "notes": notes,
+              "p_value": None, "rule": RULE_TEXT}
+    low = quality_issues(prev) + quality_issues(curr)
+    if blockers:
+        result.update(verdict="not comparable", direction=None, delta=None)
+    elif low or not pm["samples_ok"] or not cm["samples_ok"]:
         result.update(verdict="insufficient data", direction=None, delta=None)
+        notes.extend("insufficient data: " + t for t in low)
     else:
         plo, phi = pm["mention_rate_ci95"]
         clo, chi = cm["mention_rate_ci95"]
@@ -92,8 +153,9 @@ def diff_runs(prev, curr):
         elif chi < plo:
             verdict, direction = "real change", "down"
         else:
-            verdict, direction = "within noise", ("up" if delta > 0 else "down" if delta < 0 else "flat")
-        result.update(verdict=verdict, direction=direction, delta=delta)
+            verdict, direction = VERDICT_NOISE, ("up" if delta > 0 else "down" if delta < 0 else "flat")
+        result.update(verdict=verdict, direction=direction, delta=delta,
+                      p_value=p_value(pm["mentioned"], pm["samples_ok"], cm["mentioned"], cm["samples_ok"]))
     result["metrics"] = {}
     for key in ("mention_rate", "avg_first_position", "share_of_voice", "citation_rate"):
         a, b = pm.get(key), cm.get(key)
@@ -104,8 +166,13 @@ def diff_runs(prev, curr):
 
 def verdict_text(d):
     m = d["metrics"]["mention_rate"]
+    if d["verdict"] == "not comparable":
+        return "Mention rate: not comparable (%s)." % "; ".join(
+            n[len("not comparable: "):] for n in d["notes"] if n.startswith("not comparable: "))
     if d["verdict"] == "insufficient data":
-        return "Mention rate: insufficient data (a run has no successful answers)."
-    return "Mention rate %s -> %s (%+.1f points): %s%s." % (
+        return "Mention rate: insufficient data (a run is low quality: too few or failed answers)."
+    p = d.get("p_value")
+    return "Mention rate %s -> %s (%+.1f points): %s%s%s." % (
         _fmt(m["previous"]), _fmt(m["current"]), d["delta"] * 100, d["verdict"],
-        (", " + d["direction"]) if d["verdict"] == "real change" else "")
+        (", " + d["direction"]) if d["verdict"] == "real change" else "",
+        (" (z-test p = %.3f, informational)" % p) if p is not None else "")

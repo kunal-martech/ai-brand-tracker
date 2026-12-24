@@ -46,19 +46,37 @@ Use your own brands: copy `examples/config.example.json` and edit it.
 
 `runs_per_question` defaults to 3 (maximum 50). `model` defaults to `claude-sonnet-5-5`.
 
+Config rules: every name and alias must be unique across the brand and all competitors, ignoring case;
+questions must be unique; the file may start with a UTF-8 byte-order mark. Each brand or competitor
+accepts `"case_sensitive": true` to match its names exactly as written (default is case-insensitive).
+Names that are common words (Apple, Delta, Box, Orange) are unreliable: the tool cannot tell the brand
+from the word, so use a distinctive alias or `case_sensitive`, and read some answers yourself.
+
 ## Real mode
 
 ```
 pip install anthropic
-export ANTHROPIC_API_KEY=...        # or sign in with the Anthropic CLI
+export ANTHROPIC_API_KEY=...        # or ANTHROPIC_AUTH_TOKEN
 python3 -m ai_brand_tracker run --config my-config.json
 ```
 
-Before any call, the tool prints the number of calls and an estimated cost ceiling, then asks `y/N`
-(`--yes` skips the question). The ceiling assumes every call uses the 2000-token output limit and uses
-a built-in price snapshot; check current prices yourself. Calls that are cut off at the token limit or
-return nothing are recorded as errored samples and left out of the numbers. API keys are removed from
-every error message.
+Before any call, the tool checks that `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` is set (a profile
+from `ant auth login` cannot be detected reliably; add `--skip-auth-check` if you use one) and that the
+history and reports directories are writable. It then prints the number of calls and an estimated cost
+ceiling, and asks `y/N` (`--yes` skips the question; with no input at all, for example in a pipe, it
+exits 2). The ceiling assumes every call uses the 2000-token output limit and uses a built-in price
+table (source and date are printed; model ids with a date suffix are matched without it). A model that is
+not in the table gets "unknown price, no ceiling" instead of a guess. Calls that are cut off at the token
+limit, refused, or return nothing are recorded as errored samples and left out of the numbers; the summary
+counts truncated and refused answers separately. API keys are removed from every error message.
+
+If a run ends early (Ctrl-C, or credentials rejected mid-run) the answers collected so far are saved and
+flagged `incomplete`. If the history file cannot be written, the run is dumped to
+`ai-brand-tracker-run-<time>.json` in the current directory and the path is printed.
+
+**Low quality runs.** A run with fewer than 80% successful calls, or fewer than 10 usable answers, is
+marked low quality, still saved and reported, and `run` exits 1. Any comparison involving it says
+"insufficient data". The default example (15 answers) is above the threshold; 3 questions x 3 runs is not.
 
 ## How to read the report
 
@@ -71,15 +89,25 @@ every error message.
 | Sentiment (rough) | A small word list read in the 80 characters around each mention. It misses sarcasm and context. Treat it as a hint. |
 
 **Change versus previous run.** The tool calls a change in mention rate **real** only when the two
-95% intervals do not overlap. Otherwise it says **within noise**. This is deliberately cautious: a
-big-looking jump with few answers is usually noise. In the sample, the mention rate fell from 73.3% to
-33.3% yet is "within noise" because the intervals (48.0% to 89.1% and 15.2% to 58.3%) overlap. More
-runs per question narrow the intervals.
+95% intervals do not overlap. Otherwise it says **not distinguishable at this sample size**, which
+does not mean nothing changed. Two caveats:
+
+- Repeat answers to the same question are correlated, so the intervals are **optimistic** (too narrow).
+- The non-overlap rule is **conservative** and can miss real changes. As extra information, the tool also
+  prints a two-proportion z-test p-value; it assumes independent answers too, so it is optimistic as well.
+
+In the sample, the mention rate fell from 73.3% to 33.3%. The verdict is "not distinguishable" because
+the intervals (48.0% to 89.1% and 15.2% to 58.3%) overlap, while the z-test gives p = 0.028: the two
+rules disagree, which is why the verdict should not be read as proof of "no change". More runs per
+question narrow the intervals.
+
+If the brand, the mode (mock or real) or the set of questions differs between two runs, the verdict is
+**not comparable** (a different model is only noted). The HTML chart shows only runs for the same brand.
 
 ## Commands
 
-- `run --config FILE [--mock] [--mock-seed N] [--yes] [--history-dir DIR] [--reports-dir DIR]`
-- `diff [--history-dir DIR]` compares the last two runs.
+- `run --config FILE [--mock] [--mock-seed N] [--yes] [--skip-auth-check] [--history-dir DIR] [--reports-dir DIR]`
+- `diff [--history-dir DIR]` compares the last two runs (percentages to 1 decimal, and the rule is printed).
 - `report [--history-dir DIR] [--reports-dir DIR]` rebuilds Markdown, CSV and HTML from saved runs.
 
 Reports: Markdown (model text escaped), CSV (spreadsheet formulas neutralised), and a single HTML file
@@ -90,20 +118,24 @@ Everything from a mock run is labelled MOCK.
 
 - Proxy, not the consumer products (above).
 - Answers vary between calls; the intervals show how much.
-- Name matching is exact on word boundaries (case-insensitive) for names and aliases you list. A brand
-  that the model misspells is missed. A domain written inside a URL also matches an alias that equals
+- Name matching works on word boundaries for names and aliases you list (case-insensitive unless
+  `case_sensitive`). Text is NFKC-normalised, curly quotes become straight and whitespace is collapsed
+  on both sides first. Words written without spaces (Chinese, Japanese, Thai and similar) are matched
+  without the boundary check. When a match lies inside a longer match of another tracked name ("Delta" in
+  "Delta Air Lines"), the shorter one is dropped. A brand that the model misspells is missed. A domain written inside a URL also matches an alias that equals
   the domain's first label.
 - Sentiment is rough. Share of voice counts each brand once per answer.
 - Questions are sent as a plain message with no system prompt, so answers reflect default behaviour.
-- The price table is a snapshot and may be out of date.
+- The price table is a snapshot (source and date are printed at the cost prompt) and may be out of date.
 
 ## Exit codes
 
 | Code | Meaning |
 | --- | --- |
 | 0 | OK (also when you answer N at the cost prompt) |
-| 2 | Bad input: config problem, bad arguments, fewer than 2 runs for `diff`, no history, SDK missing |
-| 3 | All calls failed, or authentication failed. Nothing is saved |
+| 1 | Run saved but low quality (see above) |
+| 2 | Bad input: config problem, bad arguments, unwritable history or reports directory, fewer than 2 runs for `diff`, no history, SDK missing, no input at the cost prompt |
+| 3 | No successful answer, credentials missing or rejected, run stopped early (partial run saved if it has answers), or history could not be written (run dumped to a fallback file) |
 
 ## Tests
 
@@ -111,8 +143,8 @@ Everything from a mock run is labelled MOCK.
 python3 -m unittest discover -s tests -t .
 ```
 
-96 tests, offline, all passing on Python 3.14.2 (about 0.05 s) and on the system Python 3.9.6
-(about 0.06 s), measured 2026-12-23. Real mode is covered with a fake client only.
+141 tests, offline, all passing on Python 3.14.2 (0.17 s) and on the system Python 3.9.6
+(0.20 s), measured 2026-12-25. Real mode is covered with a fake client only.
 
 ## License
 

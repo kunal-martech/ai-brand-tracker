@@ -15,21 +15,26 @@ def run_tracker(config, model, progress=None, now=None):
     samples = []
     total = len(config["questions"]) * config["runs_per_question"]
     done = 0
-    for q in config["questions"]:
-        for i in range(config["runs_per_question"]):
-            sample = {"question": q, "index": i}
-            try:
-                text = model.complete(q, i)
-                sample.update(ok=True, text=text, error=None,
-                              analysis=analyse_answer(text, brand, comps))
-            except SampleError as exc:
-                sample.update(ok=False, text="", error=redact(exc), analysis=None)
-            except AuthError:
-                raise
-            samples.append(sample)
-            done += 1
-            if progress:
-                progress(done, total)
+    incomplete_reason = None
+    try:
+        for q in config["questions"]:
+            for i in range(config["runs_per_question"]):
+                sample = {"question": q, "index": i}
+                try:
+                    text = model.complete(q, i)
+                    sample.update(ok=True, text=text, error=None,
+                                  analysis=analyse_answer(text, brand, comps))
+                except SampleError as exc:
+                    sample.update(ok=False, text="", error=redact(exc), analysis=None,
+                                  error_kind=getattr(exc, "kind", "other"))
+                samples.append(sample)
+                done += 1
+                if progress:
+                    progress(done, total)
+    except KeyboardInterrupt:
+        incomplete_reason = "interrupted by user after %d of %d calls" % (done, total)
+    except AuthError as exc:
+        incomplete_reason = "authentication error after %d of %d calls: %s" % (done, total, redact(exc))
     stamp = now or datetime.datetime.now(datetime.timezone.utc)
     return {
         "version": 1,
@@ -42,6 +47,9 @@ def run_tracker(config, model, progress=None, now=None):
         "questions": config["questions"],
         "runs_per_question": config["runs_per_question"],
         "caveat": CAVEAT,
+        "planned_calls": total,
+        "incomplete": incomplete_reason is not None,
+        "incomplete_reason": incomplete_reason,
         "samples": samples,
         "metrics": compute_metrics(samples, brand["name"], [c["name"] for c in comps]),
     }

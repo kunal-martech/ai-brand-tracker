@@ -4,8 +4,8 @@
 
 - Brand: Hamper &amp; Co
 - Model: mock (MOCK)
-- Run time: 2026-12-23T09:20:44Z
-- Answers used: 15 of 15 (0 errored)
+- Run time: 2026-12-24T22:53:54Z
+- Answers used: 15 of 15 (0 errored: 0 truncated, 0 refused)
 
 ## Headline
 
@@ -19,14 +19,14 @@
 
 ## Change versus previous run
 
-Mention rate 73.3% -> 33.3% (-40.0 points): within noise.
+Mention rate 73.3% -> 33.3% (-40.0 points): not distinguishable at this sample size (z-test p = 0.028, informational).
 
 | Metric | Previous | Current |
 | --- | --- | --- |
 | Mention rate | 73.3% | 33.3% |
-| Average first position | 1.82 | 1.80 |
-| Share of voice | 36.7% | 17.2% |
-| Citation rate | 20.0% | 20.0% |
+| Average first position | 1.45 | 1.80 |
+| Share of voice | 32.4% | 17.2% |
+| Citation rate | 40.0% | 20.0% |
 
 ## Per question
 
@@ -55,3 +55,6 @@ Mention rate 73.3% -> 33.3% (-40.0 points): within noise.
 - An API model answer is not what consumer ChatGPT, Claude.ai, Perplexity or AI Overviews show users. Those surfaces add web search, personalisation and location. This report measures the model's own knowledge and tendencies, which is a proxy.
 - Sentiment is a rough word-list check around each mention, not a reading of the whole answer.
 - Small samples are noisy. Treat a change as real only when the verdict says so.
+- Repeat answers to the same question are correlated, so the 95% intervals are optimistic: the true uncertainty is larger than shown.
+- The change rule (a change is real only if the two intervals do not overlap) is conservative and can miss real changes. "Not distinguishable at this sample size" does not mean nothing changed. The z-test p-value, when shown, is extra information and also assumes independent answers.
+- Brand names that are common words (for example Delta, Apple, Box) are matched unreliably. Use aliases, or set case_sensitive for that brand.

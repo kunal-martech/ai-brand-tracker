@@ -5,18 +5,40 @@ import re
 
 MAX_TOKENS = 2000
 
-# USD per 1M tokens (input, output). Snapshot of public list prices; verify before relying on it.
+# USD per 1M tokens (input, output), standard API rates for prompts up to 100K tokens.
+PRICES_SOURCE = "claude-api skill model table"
+PRICES_AS_OF = "2026-11-03"
 PRICES = {
-    "claude-sonnet-5-5": (2.0, 10.0), "claude-sonnet-5": (2.0, 10.0),
+    "claude-fable-5-2": (8.0, 40.0), "claude-mythos-5-2": (8.0, 40.0),
+    "claude-fable-5-1": (10.0, 50.0), "claude-mythos-5-1": (10.0, 50.0),
+    "claude-fable-5": (10.0, 50.0),
     "claude-opus-5-5": (4.0, 20.0), "claude-opus-5": (5.0, 25.0),
-    "claude-haiku-5-5": (0.10, 0.50), "claude-fable-5-2": (8.0, 40.0),
-    "claude-fable-5-1": (10.0, 50.0), "claude-fable-5": (10.0, 50.0),
-    "claude-sonnet-4-6": (3.0, 15.0), "claude-haiku-4-5": (1.0, 5.0),
+    "claude-opus-4-8": (5.0, 25.0), "claude-opus-4-7": (5.0, 25.0), "claude-opus-4-6": (5.0, 25.0),
+    "claude-sonnet-5-5": (2.0, 10.0), "claude-sonnet-5": (2.0, 10.0), "claude-sonnet-4-6": (3.0, 15.0),
+    "claude-haiku-5-5": (0.10, 0.50), "claude-haiku-4-5": (1.0, 5.0),
 }
+_DATE_SUFFIX = re.compile(r"[-@]\d{8}$")
+
+
+def normalize_model(model):
+    """Lower-case and strip a trailing date suffix (-YYYYMMDD or @YYYYMMDD)."""
+    return _DATE_SUFFIX.sub("", str(model).strip().lower())
+
+
+def price_for(model):
+    """(input, output) USD per 1M tokens, or None when the model is not in the table."""
+    return PRICES.get(normalize_model(model))
 
 
 class SampleError(Exception):
-    """One call failed or produced no usable answer. The run continues."""
+    """One call failed or produced no usable answer. The run continues.
+
+    kind is "truncated", "refused" or "other".
+    """
+
+    def __init__(self, message, kind="other"):
+        Exception.__init__(self, message)
+        self.kind = kind
 
 
 class AuthError(Exception):
@@ -28,8 +50,8 @@ class SetupError(Exception):
 
 
 _KEY_PATTERNS = [
-    re.compile(r"sk-ant-[A-Za-z0-9_\-]+"),
-    re.compile(r"sk-[A-Za-z0-9_\-]{16,}"),
+    re.compile(r"(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-]+"),
+    re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{16,}"),
     re.compile(r"(?i)((?:x-api-key|authorization)[\"']?\s*[:=]\s*[\"']?)(?:bearer\s+)?[A-Za-z0-9_.\-]{8,}"),
 ]
 
@@ -46,14 +68,27 @@ def redact(text):
     return _KEY_PATTERNS[2].sub(lambda m: m.group(1) + "[REDACTED]", text)
 
 
+def has_credentials(environ=None):
+    """True when ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN is set and non-empty.
+
+    A profile from `ant auth login` cannot be detected reliably, so it is not checked here.
+    """
+    env = os.environ if environ is None else environ
+    return any((env.get(v) or "").strip() for v in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"))
+
+
 def estimate_cost(model, questions, runs):
-    """Return (calls, ceiling_usd, price_known). Ceiling assumes every call uses max_tokens."""
+    """Return (calls, ceiling_usd, price_known).
+
+    The ceiling assumes every call uses max_tokens. For a model not in the table it is None:
+    the price is unknown, so there is no ceiling (no price is guessed).
+    """
     calls = len(questions) * runs
-    known = model in PRICES
-    pin, pout = PRICES[model] if known else max(PRICES.values())
+    price = price_for(model)
+    if price is None:
+        return calls, None, False
     tokens_in = sum(len(q) // 3 + 30 for q in questions) * runs
-    ceiling = (tokens_in * pin + calls * MAX_TOKENS * pout) / 1e6
-    return calls, ceiling, known
+    return calls, (tokens_in * price[0] + calls * MAX_TOKENS * price[1]) / 1e6, True
 
 
 def _u(*parts):
@@ -119,14 +154,15 @@ class RealModel:
                 messages=[{"role": "user", "content": question}])
         except Exception as exc:
             status = getattr(exc, "status_code", None)
-            if status in (401, 403) or type(exc).__name__ in ("AuthenticationError", "PermissionDeniedError"):
+            if (status in (401, 403) or "could not resolve authentication method" in str(exc).lower()
+                    or type(exc).__name__ in ("AuthenticationError", "PermissionDeniedError")):
                 raise AuthError("authentication failed (HTTP %s): %s" % (status, redact(exc)))
             raise SampleError("API call failed: %s" % redact(exc)[:300])
         stop = getattr(resp, "stop_reason", None)
         if stop == "max_tokens":
-            raise SampleError("truncated: stop_reason max_tokens (answer discarded)")
+            raise SampleError("truncated: stop_reason max_tokens (answer discarded)", "truncated")
         if stop == "refusal":
-            raise SampleError("model refused (stop_reason refusal)")
+            raise SampleError("model refused (stop_reason refusal)", "refused")
         parts = [getattr(b, "text", "") for b in (getattr(resp, "content", None) or [])
                  if getattr(b, "type", None) == "text"]
         text = "".join(p for p in parts if isinstance(p, str))

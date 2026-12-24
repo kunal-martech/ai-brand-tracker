@@ -42,7 +42,7 @@ class CliMockTests(unittest.TestCase):
         self.assertIn("Mention rate", out)
         code, out, _ = run_cli("diff", "--history-dir", self.h)
         self.assertEqual(code, 0)
-        self.assertRegex(out, "real change|within noise")
+        self.assertRegex(out, "real change|not distinguishable|insufficient|not comparable")
 
     def test_diff_needs_two_runs(self):
         run_cli(*self.args())
@@ -66,6 +66,9 @@ class CliMockTests(unittest.TestCase):
 
 class CliRealTests(unittest.TestCase):
     def setUp(self):
+        patcher = mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test-key-not-real"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.d = tmpdir(self)
         self.cfg = write_config(self.d)
         self.h = os.path.join(self.d, "history")
@@ -85,9 +88,9 @@ class CliRealTests(unittest.TestCase):
         client = FakeClient([response()])
         code, out, _ = self.go(client, "--yes")
         self.assertEqual(code, 0)
-        self.assertIn("4 API calls", out)
+        self.assertIn("12 API calls", out)
         self.assertIn("cost ceiling", out)
-        self.assertEqual(len(client.calls), 4)
+        self.assertEqual(len(client.calls), 12)
         self.assertIn("[REAL]", out)
 
     def test_prompt_declined_makes_no_calls(self):
@@ -106,13 +109,13 @@ class CliRealTests(unittest.TestCase):
         client = FakeClient([response()])
         code, _, _ = self.go(client, answer="y")
         self.assertEqual(code, 0)
-        self.assertEqual(len(client.calls), 4)
+        self.assertEqual(len(client.calls), 12)
 
     def test_all_calls_fail_exit_3_nothing_saved(self):
         code, _, err = self.go(FakeClient([RuntimeError("down")]), "--yes")
         self.assertEqual(code, 3)
         self.assertEqual(load_runs(self.h), [])
-        self.assertIn("all 4 calls failed", err)
+        self.assertIn("no successful answers out of 12", err)
 
     def test_all_truncated_exit_3(self):
         code, _, _ = self.go(FakeClient([response("x", "max_tokens")]), "--yes")
@@ -127,13 +130,14 @@ class CliRealTests(unittest.TestCase):
         self.assertNotIn("LEAKLEAK", out + err)
 
     def test_partial_failure_still_ok(self):
-        client = FakeClient([response("Hamper & Co rocks"), RuntimeError("blip")])
-        code, _, err = self.go(client, "--yes")
+        client = FakeClient([response("Hamper & Co rocks")] * 11 + [RuntimeError("blip")])
+        code, out, _ = self.go(client, "--yes")
         self.assertEqual(code, 0)
-        self.assertIn("errored", err)
+        self.assertIn("1 errored", out)
 
     def test_missing_sdk_exit_2(self):
-        with mock.patch.object(cli, "RealModel", side_effect=cli.SetupError("no sdk")):
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k" * 12}), \
+                mock.patch.object(cli, "RealModel", side_effect=cli.SetupError("no sdk")):
             code, _, err = run_cli("run", "--config", self.cfg, "--yes")
         self.assertEqual(code, 2)
         self.assertIn("no sdk", err)
@@ -143,4 +147,4 @@ class CliRealTests(unittest.TestCase):
             client = FakeClient([response()])
             with mock.patch.object(cli, "RealModel", lambda m: RealModel(m, client=client)):
                 code, _, _ = run_cli("run", "--config", self.cfg, "--history-dir", self.h)
-        self.assertEqual((code, client.calls), (0, []))
+        self.assertEqual((code, client.calls), (2, []))

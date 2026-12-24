@@ -12,7 +12,7 @@ COMPS = [{"name": "GiftNest", "aliases": ["Gift Nest"], "domain": "giftnest.exam
          {"name": "Box", "aliases": [], "domain": "box.example"},
          {"name": "BoxJoy", "aliases": [], "domain": "boxjoy.example"}]
 CONFIG_DATA = {"brand": BRAND, "competitors": COMPS, "questions": ["best hampers?", "gift boxes?"],
-               "runs_per_question": 2}
+               "runs_per_question": 6}
 
 
 def config():
