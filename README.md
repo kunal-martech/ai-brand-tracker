@@ -16,7 +16,7 @@ show people. Those products add web search, personalisation and location. This t
 model's own knowledge and tendencies, which is a **proxy**. Use it to watch direction over time, not as
 your "ranking in ChatGPT".
 
-Real mode was run once on 25 Dec 2026 through the Claude Code CLI (see the last section). Otherwise it is tested only against a fake client (see Tests). The numbers in `samples/` come from `--mock`, a fake
+Real mode was run three times on 25 Dec 2026 through the Claude Code CLI (one fictional-brand run and two running-shoes runs; see the last section). Otherwise it is tested only against a fake client (see Tests). The numbers in `samples/` come from `--mock`, a fake
 model, and say nothing about any real assistant.
 
 ## Quick start (no API key needed)
